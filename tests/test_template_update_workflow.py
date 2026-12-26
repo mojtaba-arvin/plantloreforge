@@ -47,7 +47,7 @@ class TemplateUpdateWorkflowTests(unittest.TestCase):
         self.assertNotIn("operation=apply", workflow)
 
     def test_agent_documentation_uses_exact_template_update_contract_without_dispatch(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = (ROOT / "docs/bootstrap-template-reference.md").read_text(encoding="utf-8")
         section = readme.split("### Propose a shared baseline update", 1)[1].split("## Development and validation", 1)[0]
         self.assertIn('"operation": "bootstrap.adoption"', section)
         self.assertIn('"operation": "template_update_preview"', section)
@@ -90,7 +90,7 @@ class TemplateUpdateWorkflowTests(unittest.TestCase):
         self.assertNotIn("template_update_apply", initial_adoption)
 
     def test_initial_adoption_apply_guidance_includes_workflow_write_permission(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = (ROOT / "docs/bootstrap-template-reference.md").read_text(encoding="utf-8")
         self.assertIn("Applying requires destination Contents:write, Workflows:write, Issues:write, and Pull requests:write.", readme)
 
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
