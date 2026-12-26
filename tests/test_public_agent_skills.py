@@ -237,7 +237,7 @@ class PublicAgentSkillTests(unittest.TestCase):
         self.assertNotIn("find the exact repository's open Issue labeled", adoption)
 
     def test_readme_uses_distinct_adoption_overview_and_procedure_headings(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = (ROOT / "docs/bootstrap-template-reference.md").read_text(encoding="utf-8")
         self.assertIn("## Adoption overview", readme)
         self.assertIn("## Run an adoption preview", readme)
         self.assertNotIn("## Adopt an existing repository", readme)
